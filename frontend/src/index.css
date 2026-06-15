@@ -1,0 +1,203 @@
+/*
+  GLOBAL — Foundit-style Premium UI
+  Outer frame: dark purple (#1e1338 → #3b1c6e)
+  Inner box:   white/light (#fff → #f3f5f9)
+  Accent:      #7b2ff7 → #2575fc
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* background owned by .App in App.css */
+  background: linear-gradient(135deg, #1e1338 0%, #3b1c6e 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+  color: #1a1a2e;
+}
+
+/* ══════════════════════════════════════════
+   DARK MODE — body level
+══════════════════════════════════════════ */
+[data-theme="dark"] { color-scheme: dark; }
+
+body[data-theme="dark"] {
+  background: linear-gradient(135deg, #0a0612 0%, #1a0a2e 100%);
+  color: #e0e0e0;
+}
+
+/* ══════════════════════════════════════════
+   DARK MODE — inner white box content
+══════════════════════════════════════════ */
+[data-theme="dark"] .app-inner,
+[data-theme="dark"] .container { background: transparent; }
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .job-card,
+[data-theme="dark"] .application-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .dashboard-section,
+[data-theme="dark"] .job-header,
+[data-theme="dark"] .job-info,
+[data-theme="dark"] .job-section,
+[data-theme="dark"] .application-form,
+[data-theme="dark"] .modal-box,
+[data-theme="dark"] .search-section,
+[data-theme="dark"] .empty-state,
+[data-theme="dark"] .company-header,
+[data-theme="dark"] .company-content,
+[data-theme="dark"] .resume-upload-card,
+[data-theme="dark"] .job-form,
+[data-theme="dark"] .post-job-form,
+[data-theme="dark"] .auth-card {
+  background: #1e1535 !important;
+  border-color: #2e1f50 !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5) !important;
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4 { color: #f0f0f0 !important; }
+
+[data-theme="dark"] p,
+[data-theme="dark"] .subtitle,
+[data-theme="dark"] .job-meta,
+[data-theme="dark"] .posted-time,
+[data-theme="dark"] .company-meta,
+[data-theme="dark"] .application-meta,
+[data-theme="dark"] .stat-info p,
+[data-theme="dark"] .label,
+[data-theme="dark"] .applied-date { color: #aaa !important; }
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .filters select,
+[data-theme="dark"] .status-select {
+  background: #2a1a45 !important;
+  color: #e0e0e0 !important;
+  border-color: #4a2d80 !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder { color: #666 !important; }
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] .search-input:focus {
+  background: #1f1238 !important;
+  border-color: #7b2ff7 !important;
+}
+
+[data-theme="dark"] .form-group label { color: #bbb !important; }
+
+[data-theme="dark"] .jobs-table th {
+  background: #1f1238 !important;
+  color: #bbb !important;
+  border-color: #2e1f50 !important;
+}
+
+[data-theme="dark"] .jobs-table td {
+  color: #ccc !important;
+  border-color: #2e1f50 !important;
+}
+
+[data-theme="dark"] .jobs-table tr:hover td { background: #1f1238 !important; }
+
+[data-theme="dark"] .application-item,
+[data-theme="dark"] .cover-letter,
+[data-theme="dark"] .feedback-section,
+[data-theme="dark"] .job-item,
+[data-theme="dark"] .review-card,
+[data-theme="dark"] .stat,
+[data-theme="dark"] .drop-zone {
+  background: #1f1238 !important;
+  border-color: #4a2d80 !important;
+  color: #ccc !important;
+}
+
+[data-theme="dark"] .application-header,
+[data-theme="dark"] .application-footer,
+[data-theme="dark"] .section-header { border-color: #2e1f50 !important; }
+
+[data-theme="dark"] .save-btn {
+  background: #1f1238 !important;
+  border-color: #4a2d80 !important;
+  color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] .tab-btn {
+  background: #1e1535 !important;
+  border-color: #4a2d80 !important;
+  color: #bbb !important;
+}
+
+[data-theme="dark"] .tab-btn.active {
+  background: linear-gradient(135deg, #7b2ff7, #2575fc) !important;
+  color: white !important;
+  border-color: transparent !important;
+}
+
+[data-theme="dark"] .tab-btn:hover:not(.active) {
+  border-color: #7b2ff7 !important;
+  color: #c4b5fd !important;
+}
+
+[data-theme="dark"] .company-tabs { border-color: #2e1f50 !important; }
+[data-theme="dark"] .company-tabs button { color: #aaa !important; }
+[data-theme="dark"] .company-tabs button.active {
+  color: #c4b5fd !important;
+  border-bottom-color: #7b2ff7 !important;
+}
+
+[data-theme="dark"] .admin-tabs { border-color: #2e1f50 !important; }
+
+[data-theme="dark"] .reco-header {
+  background: #1e1535 !important;
+  border-color: #4a2d80 !important;
+  color: #c5b8f5 !important;
+}
+
+[data-theme="dark"] .resume-upload-page { background: transparent !important; }
+[data-theme="dark"] .drop-zone { background: #1e1535 !important; border-color: #7b2ff7 !important; }
+[data-theme="dark"] .drop-zone:hover { background: #1f1238 !important; }
+[data-theme="dark"] .upload-constraints li,
+[data-theme="dark"] .drop-hint p,
+[data-theme="dark"] .file-name { color: #bbb !important; }
+
+[data-theme="dark"] .modal-box { background: #1e1535 !important; }
+[data-theme="dark"] .modal-header h3 { color: #f0f0f0 !important; }
+[data-theme="dark"] .modal-close { color: #aaa !important; }
+[data-theme="dark"] .modal-close:hover { background: #2e1f50 !important; }
+[data-theme="dark"] .file-drop-zone { background: #1f1238 !important; border-color: #4a2d80 !important; }
+[data-theme="dark"] .file-drop-zone:hover,
+[data-theme="dark"] .file-drop-zone.has-file { background: #1e1535 !important; border-color: #7b2ff7 !important; }
+
+/* ══════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #7b2ff7, #2575fc);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: #6a1de0; }
+[data-theme="dark"] ::-webkit-scrollbar-track { background: #1a1030; }
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}

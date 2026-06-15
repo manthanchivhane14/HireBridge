@@ -1,0 +1,61 @@
+/* ── Companies ── */
+.companies-page h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1a1a2e;
+  margin-bottom: 2rem;
+  font-weight: 800;
+  font-size: 1.85rem;
+  letter-spacing: -0.4px;
+}
+
+.companies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+
+.company-card {
+  background: white;
+  padding: 1.75rem;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(123, 47, 247, 0.08);
+  text-align: center;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgba(123, 47, 247, 0.06);
+  display: block;
+}
+.company-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 38px rgba(123, 47, 247, 0.16);
+}
+
+.company-logo {
+  width: 72px; height: 72px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f0ff, #ede9ff);
+  border-radius: 50%;
+}
+.company-logo img { max-width: 52px; max-height: 52px; }
+
+.company-card h3 { color: #1a1a2e; margin-bottom: 0.35rem; font-weight: 700; font-size: 1.05rem; }
+.company-industry { color: #7b2ff7; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+.company-location { color: #6b7280; margin: 0.35rem 0; font-size: 0.88rem; }
+.company-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.85rem 0;
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 0.97rem;
+}
+.company-rating span { color: #6b7280; font-weight: 400; font-size: 0.87rem; }
+.company-size { color: #6b7280; font-size: 0.87rem; }

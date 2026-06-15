@@ -1,0 +1,583 @@
+/* ══════════════════════════════════════════════════
+   AUTH PAGE — Animated split-panel login/register
+══════════════════════════════════════════════════ */
+
+/* 
+  The auth page sits inside .container (App.css) which has 3rem top/bottom padding.
+  We pull it out of that padding so it can fill the full inner height and center properly.
+*/
+.auth-page {
+  /* pull out of .container's padding so we control our own vertical space */
+  margin: -3rem -2.5rem;          /* cancel .container padding on all sides */
+  min-height: calc(100vh - 64px); /* full viewport minus navbar height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 1.5rem;         /* own breathing room */
+  box-sizing: border-box;
+}
+
+/* ── Outer wrapper ── */
+.auth-wrapper {
+  position: relative;
+  width: 900px;
+  max-width: 100%;
+  min-height: 580px;      /* tall enough for register form without clipping */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 25px 60px rgba(106, 17, 203, 0.25),
+    0 0 0 1px rgba(106, 17, 203, 0.1);
+  background: #fff;
+  /* ensure panels stretch to fill wrapper height */
+  display: flex;
+}
+
+/* ══════════════════════════════════════════════════
+   FORM PANELS (login left, register right)
+══════════════════════════════════════════════════ */
+.auth-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* vertical scroll if viewport is very short */
+  overflow-y: auto;
+  padding: 2.5rem 2rem;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  background: #fff;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.auth-panel--login  { left: 0; opacity: 1; }
+.auth-panel--register { left: 50%; opacity: 0; pointer-events: none; }
+
+/* When .active → swap visibility */
+.auth-wrapper.active .auth-panel--login {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-20px);
+}
+.auth-wrapper.active .auth-panel--register {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+
+/* ── Form box ── */
+.auth-form-box {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Logo ── */
+.auth-logo {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.1rem;
+  filter: drop-shadow(0 4px 12px rgba(106, 17, 203, 0.3));
+}
+.auth-logo svg { width: 100%; height: 100%; }
+
+/* ── Titles ── */
+.auth-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.3rem;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+  color: #6b7280;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+/* ── Form ── */
+.auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* ── Input fields ── */
+.auth-field input,
+.auth-field select {
+  width: 100%;
+  padding: 0.78rem 1.1rem;
+  border: 1.5px solid #e0e0f0;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #f8f8ff;
+  transition: border-color 0.22s, box-shadow 0.22s, background 0.22s;
+  outline: none;
+}
+.auth-field input:focus,
+.auth-field select:focus {
+  border-color: #6a11cb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.12),
+              0 0 12px rgba(106, 17, 203, 0.08);
+}
+.auth-field input::placeholder { color: #aaa; }
+
+/* ── Submit button ── */
+.auth-btn {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.88rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  font-size: 0.97rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 16px rgba(106, 17, 203, 0.28);
+}
+.auth-btn:hover {
+  opacity: 0.9;
+  box-shadow: 0 4px 18px rgba(106, 17, 203, 0.36);
+}
+.auth-btn:active { opacity: 1; }
+
+/* ── Switch link ── */
+.auth-switch {
+  margin-top: 1.4rem;
+  font-size: 0.88rem;
+  color: #6b7280;
+  text-align: center;
+}
+.auth-switch-btn {
+  background: none;
+  border: none;
+  color: #6a11cb;
+  font-weight: 700;
+  font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+.auth-switch-btn:hover { color: #2575fc; text-decoration: underline; }
+
+/* ══════════════════════════════════════════════════
+   SLIDING OVERLAY (gradient panel)
+══════════════════════════════════════════════════ */
+.auth-overlay {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 10;
+  transition: transform 0.55s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  border-radius: 0 20px 20px 0;
+}
+
+/* When active → slide overlay to the left */
+.auth-wrapper.active .auth-overlay {
+  transform: translateX(-100%);
+  border-radius: 20px 0 0 20px;
+}
+
+/* Gradient background */
+.auth-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  z-index: 0;
+}
+
+/* Decorative blobs */
+.auth-overlay::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 260px;
+  height: 260px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+/* ── Overlay panels ── */
+.auth-overlay-panel {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  z-index: 1;
+  transition: opacity 0.3s ease 0.1s, transform 0.4s ease 0.1s;
+}
+
+/* Right panel: visible by default (prompts Sign Up) */
+.auth-overlay-panel--right {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* Left panel: hidden by default (prompts Login) */
+.auth-overlay-panel--left {
+  opacity: 0;
+  transform: translateX(60px);
+  pointer-events: none;
+}
+
+/* When active → swap overlay panels */
+.auth-wrapper.active .auth-overlay-panel--right {
+  opacity: 0;
+  transform: translateX(-60px);
+  pointer-events: none;
+}
+.auth-wrapper.active .auth-overlay-panel--left {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+}
+
+/* ── Overlay logo ── */
+.auth-overlay-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+.auth-overlay-logo svg {
+  width: 44px;
+  height: 44px;
+}
+.auth-overlay-logo span {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.3px;
+}
+
+/* ── Overlay text ── */
+.auth-overlay-panel h3 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.3px;
+}
+.auth-overlay-panel p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+/* ── Overlay button ── */
+.auth-overlay-btn {
+  padding: 0.75rem 2.2rem;
+  border: 2px solid white;
+  border-radius: 25px;
+  background: transparent;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, color 0.2s;
+}
+.auth-overlay-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ══════════════════════════════════════════════════
+   DARK MODE
+══════════════════════════════════════════════════ */
+[data-theme="dark"] .auth-wrapper {
+  background: #1e1535;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(106, 17, 203, 0.2);
+}
+[data-theme="dark"] .auth-panel { background: #1e1535; }
+[data-theme="dark"] .auth-field input,
+[data-theme="dark"] .auth-field select {
+  background: #2a1a45;
+  border-color: #4a2d80;
+  color: #e0e0e0;
+}
+[data-theme="dark"] .auth-field input:focus,
+[data-theme="dark"] .auth-field select:focus {
+  background: #1f1238;
+  border-color: #6a11cb;
+}
+[data-theme="dark"] .auth-field input::placeholder { color: #666; }
+[data-theme="dark"] .auth-subtitle { color: #9b8fc0; }
+[data-theme="dark"] .auth-switch   { color: #9b8fc0; }
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE — stack vertically on mobile
+══════════════════════════════════════════════════ */
+
+/* Adjust negative margin as container padding shrinks */
+@media (max-width: 1280px) {
+  .auth-page { margin: -2.5rem -2rem; }
+}
+@media (max-width: 1024px) {
+  .auth-page { margin: -2rem -1.75rem; }
+}
+@media (max-width: 768px) {
+  .auth-page { margin: -1.5rem -1.25rem; padding: 1.5rem 1rem; }
+}
+@media (max-width: 480px) {
+  .auth-page { margin: -1.25rem -1rem; padding: 1rem 0.75rem; }
+}
+
+@media (max-width: 680px) {
+  .auth-wrapper {
+    min-height: unset;
+    border-radius: 16px;
+    /* switch to normal flow so panels stack */
+    display: block;
+  }
+
+  /* Stack panels vertically — back to normal flow */
+  .auth-panel {
+    position: relative;
+    width: 100%;
+    left: 0;
+    height: auto;
+    min-height: unset;
+    overflow-y: visible;
+    padding: 2rem 1.5rem;
+    opacity: 1 !important;
+    pointer-events: all !important;
+    transform: none !important;
+  }
+
+  /* Hide the inactive panel on mobile */
+  .auth-panel--login    { display: flex; }
+  .auth-panel--register { display: none; }
+  .auth-wrapper.active .auth-panel--login    { display: none; }
+  .auth-wrapper.active .auth-panel--register { display: flex; }
+
+  /* Hide overlay on mobile — use switch links instead */
+  .auth-overlay { display: none; }
+}
+
+/* ══════════════════════════════════════════════════
+   VALIDATION — error states, spinner, strength bar
+══════════════════════════════════════════════════ */
+
+/* Red border on invalid input */
+.auth-field input.input-error,
+.auth-field select.input-error {
+  border-color: #ef4444 !important;
+  background: #fff5f5 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12) !important;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-5px); }
+  75%       { transform: translateX(5px); }
+}
+
+/* Inline error message */
+.field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #ef4444;
+  padding-left: 2px;
+  animation: fadeInDown 0.2s ease;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Disabled button while loading */
+.auth-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Loading spinner inside button */
+.auth-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Password strength bar */
+.pwd-strength {
+  height: 3px;
+  background: #e0e0f0;
+  border-radius: 3px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.pwd-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.pwd-weak   { background: #ef4444; }
+.pwd-medium { background: #f59e0b; }
+.pwd-strong { background: #22c55e; }
+
+/* ══════════════════════════════════════════════════
+   PASSWORD REQUIREMENTS INDICATOR
+══════════════════════════════════════════════════ */
+
+.pwd-requirements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  font-size: 0.78rem;
+  animation: fadeInDown 0.2s ease;
+}
+
+.pwd-requirements span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.req-unmet {
+  color: #9ca3af;
+}
+
+.req-met {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+/* Dark mode */
+[data-theme="dark"] .pwd-requirements {
+  background: #2a1a45;
+  border-color: #4a2d80;
+}
+
+[data-theme="dark"] .req-unmet {
+  color: #6b7280;
+}
+
+[data-theme="dark"] .req-met {
+  color: #4ade80;
+}
+
+/* ══════════════════════════════════════════════════
+   PASSWORD VISIBILITY TOGGLE
+══════════════════════════════════════════════════ */
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  padding-right: 3rem; /* make room for the toggle button */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: color 0.2s ease;
+  outline: none;
+  z-index: 1;
+}
+
+.toggle-password:hover {
+  color: #6a11cb;
+}
+
+.toggle-password:active {
+  color: #2575fc;
+}
+
+.toggle-password svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .toggle-password {
+  color: #6b7280;
+}
+
+[data-theme="dark"] .toggle-password:hover {
+  color: #9b8fc0;
+}
+
+[data-theme="dark"] .toggle-password:active {
+  color: #c4b5fd;
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .auth-field input.input-error,
+[data-theme="dark"] .auth-field select.input-error {
+  background: #2d1010 !important;
+  border-color: #ef4444 !important;
+}
+[data-theme="dark"] .pwd-strength { background: #2e1f50; }

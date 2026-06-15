@@ -1,0 +1,278 @@
+/* ═══════════════════════════════════════════════════
+   APP SHELL — Foundit-style
+   Outer : dark purple frame  (#1e1338 → #3b1c6e)
+   Inner : white content box  (#fff → #f3f5f9)
+   Blobs : right-side curved purple-blue shapes
+═══════════════════════════════════════════════════ */
+
+/* ── Outer shell ── */
+.App {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e1338 0%, #3b1c6e 100%);
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── White inner box ── */
+.app-inner {
+  flex: 1;
+  margin: 0 28px 28px;
+  background: linear-gradient(120deg, #ffffff 0%, #f3f5f9 100%);
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 72px);
+}
+
+/* ── Blob 1 — large top-right ── */
+.app-inner::after {
+  content: '';
+  position: absolute;
+  top: -150px;
+  right: -150px;
+  width: 580px;
+  height: 580px;
+  background: linear-gradient(135deg, #7b2ff7 0%, #2575fc 100%);
+  border-radius: 50%;
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Blob 2 — small bottom-right ── */
+.app-inner::before {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  right: 60px;
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, #2575fc 0%, #7b2ff7 100%);
+  border-radius: 50%;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Page container ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════════ */
+.btn {
+  padding: 0.75rem 1.6rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.28s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+  font-family: inherit;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Primary */
+.btn-primary {
+  background: linear-gradient(45deg, #7b2ff7, #9c27b0);
+  color: white;
+  box-shadow: 0 4px 14px rgba(123, 47, 247, 0.25);
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(45deg, #6a1de0, #8b1fa0);
+  box-shadow: 0 4px 14px rgba(123, 47, 247, 0.32);
+  opacity: 0.92;
+}
+
+/* Secondary */
+.btn-secondary {
+  background: rgba(123, 47, 247, 0.07);
+  color: #7b2ff7;
+  border: 1.5px solid rgba(123, 47, 247, 0.28);
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  background: rgba(123, 47, 247, 0.12);
+  border-color: #7b2ff7;
+}
+
+/* Success */
+.btn-success {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  color: white;
+  box-shadow: 0 4px 14px rgba(17, 153, 142, 0.25);
+  transition: all 0.2s ease;
+}
+.btn-success:hover {
+  opacity: 0.9;
+  box-shadow: 0 4px 14px rgba(17, 153, 142, 0.32);
+}
+
+.btn-block { width: 100%; justify-content: center; }
+
+/* ═══════════════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════════════ */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(123, 47, 247, 0.06);
+  position: relative;
+  z-index: 1;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 38px rgba(123, 47, 247, 0.13);
+}
+
+/* ═══════════════════════════════════════════════════
+   FORMS
+═══════════════════════════════════════════════════ */
+.form-group { margin-bottom: 1.5rem; }
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #2d2d4e;
+  font-size: 0.9rem;
+  letter-spacing: 0.1px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border: 1.5px solid #e0e0f0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  background: #fafafa;
+  font-family: inherit;
+  color: #1a1a2e;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #7b2ff7;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(123, 47, 247, 0.1);
+}
+.form-group textarea { min-height: 120px; resize: vertical; line-height: 1.65; }
+
+/* ═══════════════════════════════════════════════════
+   LOADING
+═══════════════════════════════════════════════════ */
+.loading {
+  text-align: center;
+  padding: 5rem 2rem;
+  font-size: 1.15rem;
+  color: #7b2ff7;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════
+   JOBS GRID
+═══════════════════════════════════════════════════ */
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1.75rem;
+}
+
+/* ═══════════════════════════════════════════════════
+   PAGE HEADINGS (global)
+═══════════════════════════════════════════════════ */
+.page-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.5px;
+}
+
+.page-subheading {
+  color: #6b7280;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+/* ═══════════════════════════════════════════════════
+   DARK MODE
+═══════════════════════════════════════════════════ */
+[data-theme="dark"] .App {
+  background: linear-gradient(135deg, #0a0612 0%, #1a0a2e 100%);
+}
+[data-theme="dark"] .app-inner {
+  background: linear-gradient(120deg, #12101e 0%, #1a1030 100%);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+[data-theme="dark"] .app-inner::after { opacity: 0.2; }
+
+[data-theme="dark"] .card {
+  background: #1e1535;
+  border-color: #2e1f50;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+[data-theme="dark"] .card:hover {
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .form-group label { color: #c0b8d8; }
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group textarea,
+[data-theme="dark"] .form-group select {
+  background: #2a1a45;
+  color: #e0e0e0;
+  border-color: #4a2d80;
+}
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group textarea:focus,
+[data-theme="dark"] .form-group select:focus {
+  background: #1f1238;
+  border-color: #7b2ff7;
+}
+[data-theme="dark"] .page-heading { color: #f0eeff; }
+[data-theme="dark"] .page-subheading { color: #9b8fc0; }
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media (max-width: 1280px) {
+  .container { max-width: 100%; padding: 2.5rem 2rem; }
+}
+@media (max-width: 1024px) {
+  .app-inner { margin: 0 16px 16px; }
+  .container { padding: 2rem 1.75rem; }
+}
+@media (max-width: 768px) {
+  .app-inner { margin: 0 6px 6px; border-radius: 0 0 18px 18px; }
+  .container { padding: 1.5rem 1.25rem; }
+  .jobs-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@media (max-width: 480px) {
+  .app-inner { margin: 0; border-radius: 0; }
+  .container { padding: 1.25rem 1rem; }
+}

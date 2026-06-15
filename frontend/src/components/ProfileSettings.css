@@ -1,0 +1,478 @@
+/* ═══════════════════════════════════════════════════════════
+   PROFILE SETTINGS PAGE
+   Matches the purple accent system from Profile.css
+═══════════════════════════════════════════════════════════ */
+
+/* ── CSS variables (inherit from Profile.css body vars) ── */
+.pst-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 0 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--pf-text, #1a1a2e);
+  font-family: inherit;
+}
+
+/* ══════════════════════════════════════════════
+   PAGE HEADER
+══════════════════════════════════════════════ */
+.pst-page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.pst-back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid var(--pf-card-border, #e8eaf0);
+  background: var(--pf-card-bg, #fff);
+  color: var(--pf-text, #1a1a2e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+.pst-back-btn:hover {
+  background: var(--pf-skill-bg, #f3eeff);
+  border-color: var(--pf-accent, #6a11cb);
+  color: var(--pf-accent, #6a11cb);
+  transform: translateX(-2px);
+}
+
+.pst-page-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--pf-text, #1a1a2e);
+  margin: 0 0 0.15rem;
+  letter-spacing: -0.4px;
+}
+
+.pst-page-sub {
+  color: var(--pf-text-muted, #6b7280);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* ── User chip ── */
+.pst-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--pf-card-bg, #fff);
+  border-radius: 14px;
+  box-shadow: var(--pf-shadow, 0 2px 12px rgba(0,0,0,0.07));
+  border: 1px solid var(--pf-card-border, #e8eaf0);
+}
+
+.pst-user-chip-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pst-user-chip-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.pst-user-chip-email {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--pf-text, #1a1a2e);
+}
+
+.pst-user-chip-role {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--pf-accent, #6a11cb);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════════
+   COLLAPSIBLE SECTION
+══════════════════════════════════════════════ */
+.pst-section {
+  background: var(--pf-card-bg, #fff);
+  border-radius: 16px;
+  box-shadow: var(--pf-shadow, 0 2px 12px rgba(0,0,0,0.07));
+  border: 1px solid var(--pf-card-border, #e8eaf0);
+  overflow: hidden;
+  transition: box-shadow 0.25s;
+}
+.pst-section:hover {
+  box-shadow: var(--pf-shadow-hover, 0 8px 28px rgba(106,17,203,0.13));
+}
+
+.pst-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 1.1rem 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.18s;
+}
+.pst-section-header:hover {
+  background: var(--pf-skill-bg, #f3eeff);
+}
+
+.pst-section-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(106,17,203,0.22);
+}
+
+.pst-section-title {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pf-text, #1a1a2e);
+}
+
+.pst-section-chevron {
+  color: var(--pf-text-muted, #6b7280);
+  font-size: 0.85rem;
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+.pst-section-chevron--open {
+  transform: rotate(180deg);
+}
+
+.pst-section-body {
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--pf-divider, #f0eeff);
+  animation: pstFadeIn 0.2s ease;
+}
+
+@keyframes pstFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════════
+   SETTING ROW
+══════════════════════════════════════════════ */
+.pst-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--pf-divider, #f0eeff);
+}
+.pst-row:last-of-type {
+  border-bottom: none;
+}
+
+.pst-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.pst-row-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--pf-text, #1a1a2e);
+}
+
+.pst-row-desc {
+  font-size: 0.8rem;
+  color: var(--pf-text-muted, #6b7280);
+  line-height: 1.4;
+}
+
+.pst-row-control {
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   TOGGLE SWITCH
+══════════════════════════════════════════════ */
+.pst-toggle {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border-radius: 13px;
+  border: none;
+  background: #d1d5db;
+  cursor: pointer;
+  transition: background 0.25s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+.pst-toggle--on {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+.pst-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pst-toggle--on .pst-toggle-thumb {
+  transform: translateX(22px);
+}
+
+/* ══════════════════════════════════════════════
+   SELECT
+══════════════════════════════════════════════ */
+.pst-select {
+  padding: 0.45rem 0.85rem;
+  border: 1.5px solid var(--pf-input-border, #dde1e7);
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  background: var(--pf-input-bg, #fff);
+  color: var(--pf-text, #1a1a2e);
+  cursor: pointer;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.pst-select:focus {
+  border-color: var(--pf-accent, #6a11cb);
+  box-shadow: 0 0 0 3px rgba(106,17,203,0.1);
+}
+
+/* ══════════════════════════════════════════════
+   SECTION ACTIONS
+══════════════════════════════════════════════ */
+.pst-section-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  margin-top: 0.25rem;
+}
+
+/* ══════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════ */
+.pst-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.58rem 1.35rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.18s, box-shadow 0.18s, transform 0.18s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.pst-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+.pst-btn:active { transform: translateY(0); }
+
+.pst-btn--primary {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(106,17,203,0.22);
+}
+.pst-btn--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pst-btn--danger {
+  background: #dc2626;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(220,38,38,0.22);
+}
+
+.pst-btn--ghost {
+  background: var(--pf-ghost-bg, #f3eeff);
+  color: var(--pf-ghost-color, #444);
+  border: 1.5px solid var(--pf-card-border, #e8eaf0);
+}
+
+/* ══════════════════════════════════════════════
+   PASSWORD FORM
+══════════════════════════════════════════════ */
+.pst-subsection-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--pf-text-muted, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 1rem 0 0.5rem;
+}
+
+.pst-pw-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pst-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.pst-form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--pf-text-muted, #6b7280);
+}
+
+.pst-pw-wrap {
+  position: relative;
+}
+
+.pst-input {
+  width: 100%;
+  padding: 0.65rem 2.75rem 0.65rem 0.95rem;
+  border: 1.5px solid var(--pf-input-border, #dde1e7);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  background: var(--pf-input-bg, #fff);
+  color: var(--pf-text, #1a1a2e);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  box-sizing: border-box;
+}
+.pst-input:focus {
+  border-color: var(--pf-accent, #6a11cb);
+  box-shadow: 0 0 0 3px rgba(106,17,203,0.1);
+}
+.pst-input--danger:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220,38,38,0.1);
+}
+
+.pst-pw-eye {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--pf-text-muted, #6b7280);
+  cursor: pointer;
+  padding: 0.2rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.pst-pw-eye:hover { color: var(--pf-accent, #6a11cb); }
+
+/* ══════════════════════════════════════════════
+   DANGER ZONE
+══════════════════════════════════════════════ */
+.pst-danger-zone {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1.5px solid #fecaca;
+  background: #fff5f5;
+}
+
+body[data-theme="dark"] .pst-danger-zone {
+  background: #2d1515;
+  border-color: #7f1d1d;
+}
+
+.pst-danger-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #dc2626;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+}
+
+.pst-deactivate-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pst-deactivate-warning {
+  font-size: 0.88rem;
+  color: #dc2626;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.pst-deactivate-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .pst-page-title { font-size: 1.35rem; }
+
+  .pst-section-header { padding: 1rem 1.1rem; }
+  .pst-section-body   { padding: 0 1.1rem 1.25rem; }
+
+  .pst-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .pst-row-control { align-self: flex-end; }
+
+  .pst-section-actions { justify-content: stretch; }
+  .pst-section-actions .pst-btn { width: 100%; justify-content: center; }
+
+  .pst-deactivate-actions { flex-direction: column; }
+  .pst-deactivate-actions .pst-btn { width: 100%; justify-content: center; }
+}

@@ -1,0 +1,40 @@
+/* ── Post Job ── */
+.post-job { max-width: 860px; margin: 0 auto; }
+
+.post-job h1 {
+  color: #1a1a2e;
+  margin-bottom: 2rem;
+  font-weight: 800;
+  font-size: 1.85rem;
+  letter-spacing: -0.4px;
+}
+
+.job-form,
+.post-job-form {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(123, 47, 247, 0.1);
+  border: 1px solid rgba(123, 47, 247, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+.job-form::before,
+.post-job-form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #7b2ff7, #2575fc);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+  .job-form, .post-job-form { padding: 1.75rem 1.5rem; }
+}

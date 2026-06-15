@@ -1,0 +1,113 @@
+/* ── Company Details ── */
+.company-details { max-width: 960px; margin: 0 auto; }
+
+.company-header {
+  background: white;
+  padding: 2rem 2.25rem;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(123, 47, 247, 0.09);
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(123, 47, 247, 0.06);
+  align-items: center;
+}
+
+.company-logo-large {
+  width: 96px; height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f0ff, #ede9ff);
+  border-radius: 18px;
+  flex-shrink: 0;
+}
+.company-logo-large img { max-width: 76px; max-height: 76px; }
+
+.company-info { flex: 1; }
+.company-info h1 { color: #1a1a2e; margin-bottom: 0.3rem; font-weight: 800; font-size: 1.65rem; letter-spacing: -0.4px; }
+.company-tagline { color: #7b2ff7; font-size: 0.97rem; margin-bottom: 0.85rem; font-weight: 500; }
+.company-meta { display: flex; gap: 1.75rem; color: #6b7280; flex-wrap: wrap; font-size: 0.9rem; }
+.company-meta a { color: #7b2ff7; text-decoration: none; font-weight: 600; }
+.company-meta a:hover { text-decoration: underline; }
+
+/* ── Tabs ── */
+.company-tabs {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #ede9ff;
+}
+.company-tabs button {
+  background: none;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.93rem;
+  cursor: pointer;
+  color: #6b7280;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.22s, border-color 0.22s;
+  font-weight: 600;
+  font-family: inherit;
+}
+.company-tabs button:hover { color: #7b2ff7; }
+.company-tabs button.active { color: #7b2ff7; border-bottom-color: #7b2ff7; }
+
+/* ── Content ── */
+.company-content {
+  background: white;
+  padding: 2rem 2.25rem;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(123, 47, 247, 0.07);
+  border: 1px solid rgba(123, 47, 247, 0.05);
+}
+
+/* ── Stats ── */
+.company-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+.stat {
+  text-align: center;
+  padding: 1.4rem 1rem;
+  background: linear-gradient(135deg, #faf8ff, #f5f0ff);
+  border-radius: 14px;
+  border: 1px solid #ede9ff;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+.stat:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(123, 47, 247, 0.12); }
+.stat h4 { color: #7b2ff7; margin-bottom: 0.35rem; font-weight: 700; font-size: 0.97rem; }
+.stat p  { color: #4b5563; font-size: 0.87rem; }
+
+/* ── Jobs list ── */
+.jobs-list { display: grid; gap: 1rem; }
+.job-item {
+  padding: 1.35rem 1.5rem;
+  background: #faf8ff;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ede9ff;
+  transition: box-shadow 0.22s, transform 0.22s;
+}
+.job-item:hover { box-shadow: 0 4px 14px rgba(123, 47, 247, 0.1); transform: translateY(-2px); }
+
+/* ── Reviews ── */
+.review-card {
+  padding: 1.4rem 1.5rem;
+  background: #faf8ff;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  border: 1px solid #ede9ff;
+  transition: box-shadow 0.22s;
+}
+.review-card:hover { box-shadow: 0 4px 14px rgba(123, 47, 247, 0.1); }
+.review-header { display: flex; justify-content: space-between; margin-bottom: 0.85rem; }
+.review-rating { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #1a1a2e; }
+.review-pros, .review-cons { margin-top: 0.7rem; padding: 0.7rem 1rem; border-radius: 8px; font-size: 0.9rem; }
+.review-pros { background: #d1fae5; color: #065f46; }
+.review-cons { background: #fee2e2; color: #991b1b; }

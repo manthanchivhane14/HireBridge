@@ -1,0 +1,518 @@
+/* ── Job Details ── */
+.job-details { max-width: 860px; margin: 0 auto; }
+
+.back-btn {
+  margin-bottom: 1.5rem;
+  background: rgba(123, 47, 247, 0.07);
+  color: #7b2ff7;
+  border: 1.5px solid rgba(123, 47, 247, 0.22);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+.back-btn:hover {
+  background: rgba(123, 47, 247, 0.12);
+}
+
+/* ── Header card ── */
+.job-header {
+  background: white;
+  padding: 2rem;
+  border-radius: 18px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 24px rgba(123, 47, 247, 0.09);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  border: 1px solid rgba(123, 47, 247, 0.06);
+}
+
+.job-title-section h1 {
+  color: #1a1a2e;
+  margin-bottom: 0.4rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.job-title-section h2 {
+  color: #7b2ff7;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.05rem;
+}
+.job-posted { color: #9ca3af; font-size: 0.87rem; display: flex; align-items: center; gap: 0.3rem; margin-top: 0.5rem; }
+
+/* ── Info grid ── */
+.job-info {
+  background: white;
+  padding: 1.6rem 2rem;
+  border-radius: 18px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 18px rgba(123, 47, 247, 0.07);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  border: 1px solid rgba(123, 47, 247, 0.05);
+}
+
+.info-item { display: flex; flex-direction: column; gap: 0.28rem; }
+.label {
+  font-weight: 700;
+  color: #5a3e9b;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Content sections ── */
+.job-section {
+  background: white;
+  padding: 1.75rem 2rem;
+  border-radius: 18px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 18px rgba(123, 47, 247, 0.07);
+  border: 1px solid rgba(123, 47, 247, 0.05);
+}
+.job-section h3 {
+  color: #1a1a2e;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid #f5f0ff;
+}
+.job-section p { line-height: 1.8; color: #4b5563; font-size: 0.95rem; }
+
+/* ── Skills ── */
+.skills-list { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.skill-badge {
+  background: linear-gradient(135deg, #7b2ff7, #2575fc);
+  color: white;
+  padding: 0.42rem 1rem;
+  border-radius: 20px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(123, 47, 247, 0.28);
+}
+
+.apply-btn { width: 100%; padding: 0.95rem; font-size: 1.05rem; }
+
+/* ── Submit spinner ── */
+.apply-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: applySpinAnim 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 0.3rem;
+}
+@keyframes applySpinAnim {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Application form ── */
+.application-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(123, 47, 247, 0.07);
+  border: 1px solid rgba(123, 47, 247, 0.05);
+}
+.application-form h3 { color: #1a1a2e; margin-bottom: 1.5rem; font-weight: 700; }
+
+.form-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+.form-actions button { flex: 1; }
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+}
+.modal-box {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+  animation: modalIn 0.22s ease both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(-18px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1.75rem 0;
+}
+.modal-header h3 { color: #1a1a2e; font-size: 1.15rem; margin: 0; font-weight: 700; }
+.modal-close {
+  background: #f5f0ff;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 0.32rem 0.55rem;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: #ede9ff; color: #7b2ff7; }
+
+.modal-form { padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+/* ── File drop zone ── */
+.file-drop-zone {
+  border: 2px dashed #c4b5fd;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.22s, background 0.22s;
+  background: #faf8ff;
+}
+.file-drop-zone:hover,
+.file-drop-zone.has-file { border-color: #7b2ff7; background: #f5f0ff; }
+
+.file-placeholder { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; color: #9ca3af; }
+.file-placeholder svg { font-size: 1.75rem; color: #7b2ff7; }
+.file-selected { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; color: #1a1a2e; }
+.pdf-icon { font-size: 2rem; color: #ff4d4f; }
+
+.required { color: #ff4d4f; margin-left: 2px; }
+.optional { color: #9ca3af; font-size: 0.83rem; font-weight: 400; }
+
+/* ── Applied Button ── */
+.btn-applied {
+  background: #e8f5e9 !important;
+  color: #2e7d32 !important;
+  cursor: not-allowed !important;
+  border: 1px solid #a5d6a7 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  opacity: 0.9;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+.btn-applied:hover {
+  background: #e8f5e9 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ── Application Status on Apply Button ── */
+.apply-btn.btn-applied.status-badge--applied {
+  background: linear-gradient(135deg, #1890ff, #096dd9) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.apply-btn.btn-applied.status-badge--shortlisted {
+  background: linear-gradient(135deg, #52c41a, #389e0d) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.apply-btn.btn-applied.status-badge--interview {
+  background: linear-gradient(135deg, #fa8c16, #d46b08) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.apply-btn.btn-applied.status-badge--rejected {
+  background: linear-gradient(135deg, #ff4d4f, #cf1322) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.apply-btn.btn-applied.status-badge--hired {
+  background: linear-gradient(135deg, #237804, #135200) !important;
+  border: none !important;
+  color: white !important;
+  animation: pulse-hired 2s ease-in-out infinite;
+}
+
+@keyframes pulse-hired {
+  0%, 100% { box-shadow: 0 2px 8px rgba(35, 120, 4, 0.3); }
+  50% { box-shadow: 0 4px 16px rgba(35, 120, 4, 0.6); }
+}
+
+@media (max-width: 768px) {
+  .job-info { grid-template-columns: 1fr; }
+  .job-header { flex-direction: column; gap: 1rem; }
+}
+
+/* ══════════════════════════════════════════════════
+   PROFILE COMPLETION GATE
+══════════════════════════════════════════════════ */
+
+/* Warning banner — shown above the apply button and in job list */
+.profile-incomplete-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  animation: fadeInBanner 0.3s ease;
+}
+
+@keyframes fadeInBanner {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.profile-incomplete-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.profile-incomplete-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.profile-incomplete-text strong {
+  font-size: 0.92rem;
+  color: #78350f;
+  font-weight: 700;
+}
+
+.profile-incomplete-text span {
+  font-size: 0.82rem;
+  color: #92400e;
+}
+
+/* "Go to Profile" / "Complete Profile" button */
+.profile-incomplete-go-btn {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.52rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+}
+.profile-incomplete-go-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Disabled apply button when profile is incomplete */
+.btn-profile-incomplete {
+  background: #f3f4f6 !important;
+  color: #6b7280 !important;
+  cursor: pointer !important;   /* still clickable — redirects to profile */
+  border: 1.5px dashed #d1d5db !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  opacity: 1;
+  transition: background 0.2s, border-color 0.2s !important;
+}
+.btn-profile-incomplete:hover {
+  background: #fef9c3 !important;
+  border-color: #fde68a !important;
+  color: #78350f !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ══════════════════════════════════════════════════
+   SKILL GAP ANALYSIS
+══════════════════════════════════════════════════ */
+.skill-gap-section {
+  background: white;
+  border-radius: 18px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 18px rgba(123, 47, 247, 0.07);
+  border: 1px solid rgba(123, 47, 247, 0.1);
+  overflow: hidden;
+  /* top accent */
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #6a11cb, #2575fc) 1;
+}
+
+.skill-gap-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+.skill-gap-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(106, 17, 203, 0.25);
+}
+
+.skill-gap-title {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.skill-gap-subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+/* Score pill */
+.skill-gap-score {
+  margin-left: auto;
+  padding: 0.32rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.score--full    { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+.score--partial { background: #fef9c3; color: #854d0e; border: 1px solid #fde68a; }
+.score--none    { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* Progress bar */
+.skill-gap-bar-wrap {
+  height: 7px;
+  background: #f3f4f6;
+  margin: 0 1.75rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-gap-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  border-radius: 10px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 4px;
+}
+
+/* Body: matched + missing groups */
+.skill-gap-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.75rem;
+}
+
+.skill-gap-group { display: flex; flex-direction: column; gap: 0.55rem; }
+
+.skill-gap-group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+.skill-gap-group-label--matched { color: #15803d; }
+.skill-gap-group-label--missing { color: #b91c1c; }
+
+.skill-gap-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+/* Skill chips */
+.sg-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: transform 0.15s;
+}
+.sg-tag:hover { transform: translateY(-1px); }
+
+.sg-tag--matched {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.sg-tag--missing {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* Tip banner */
+.skill-gap-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0 1.75rem 1.5rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  font-size: 0.88rem;
+  color: #78350f;
+  line-height: 1.5;
+}
+.skill-gap-tip--success {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #14532d;
+}
+
+.skill-gap-tip-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: #f59e0b;
+}
+.skill-gap-tip--success .skill-gap-tip-icon { color: #16a34a; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .skill-gap-header { padding: 1.25rem 1.1rem 0.85rem; gap: 0.75rem; }
+  .skill-gap-bar-wrap { margin: 0 1.1rem; }
+  .skill-gap-body { padding: 1rem 1.1rem; }
+  .skill-gap-tip { margin: 0 1.1rem 1.1rem; }
+  .skill-gap-score { margin-left: 0; }
+}

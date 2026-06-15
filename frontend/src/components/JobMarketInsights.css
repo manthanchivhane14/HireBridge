@@ -1,0 +1,154 @@
+/* ═══════════════════════════════════════════
+   JOB MARKET INSIGHTS
+═══════════════════════════════════════════ */
+
+.jmi-section {
+  margin-bottom: 2.5rem;
+  animation: jmiFadeIn 0.5s ease both;
+}
+
+@keyframes jmiFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section header ── */
+.jmi-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.jmi-header__icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.jmi-header__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin: 0 0 0.15rem;
+  letter-spacing: -0.3px;
+}
+
+.jmi-header__sub {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ── Charts grid ── */
+.jmi-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* ── Individual chart card ── */
+.jmi-card {
+  background: white;
+  border-radius: 18px;
+  padding: 1.4rem 1.6rem 1rem;
+  box-shadow: 0 4px 18px rgba(123, 47, 247, 0.07);
+  border: 1px solid rgba(123, 47, 247, 0.06);
+  transition: box-shadow 0.25s ease;
+  min-width: 0;
+}
+
+.jmi-card:hover {
+  box-shadow: 0 10px 32px rgba(123, 47, 247, 0.13);
+}
+
+.jmi-card__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.jmi-card__title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  background: linear-gradient(135deg, #7b2ff7, #2575fc);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Empty state ── */
+.jmi-empty {
+  color: #9ca3af;
+  font-size: 0.88rem;
+  text-align: center;
+  padding: 2rem 0;
+  font-style: italic;
+}
+
+/* ── Custom tooltip ── */
+.jmi-tooltip {
+  background: #1a1a2e;
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+
+.jmi-tooltip__city {
+  color: #c4b5fd;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 0 0 0.15rem;
+}
+
+.jmi-tooltip__count {
+  color: white;
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .jmi-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .jmi-card {
+    padding: 1.1rem 1rem 0.75rem;
+  }
+
+  .jmi-header__title {
+    font-size: 1.1rem;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   DARK MODE
+═══════════════════════════════════════════ */
+
+@media (prefers-color-scheme: dark) {
+  .jmi-header__title { color: #f9fafb; }
+  .jmi-header__sub   { color: #6b7280; }
+
+  .jmi-card {
+    background: #1f2937;
+    border-color: rgba(139, 92, 246, 0.2);
+  }
+
+  .jmi-card__title { color: #f9fafb; }
+
+  .jmi-tooltip {
+    background: #374151;
+  }
+  .jmi-tooltip__city  { color: #c4b5fd; }
+  .jmi-tooltip__count { color: #f9fafb; }
+}

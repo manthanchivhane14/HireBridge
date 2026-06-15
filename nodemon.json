@@ -1,0 +1,6 @@
+{
+  "watch": ["src/main/java"],
+  "ext": "java",
+  "exec": "mvn spring-boot:run",
+  "delay": "2000"
+}

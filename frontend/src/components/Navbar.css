@@ -1,0 +1,286 @@
+/* ── Navbar ── */
+.navbar {
+  background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 16px rgba(106, 17, 203, 0.3);
+}
+
+/* ── Container: single row, never wraps ── */
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  /* never let the container itself wrap */
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* ── Brand ── */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  gap: 10px;
+  transition: opacity 0.2s;
+}
+.nav-logo:hover { opacity: 0.88; }
+
+.brand-logo-svg {
+  height: 38px;
+  width: 38px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.brand-hire   { color: #c084fc; }
+.brand-bridge { color: #93c5fd; }
+
+.brand-tagline {
+  margin: 1px 0 0;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 400;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+/* ── Menu: single row, no wrap ── */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.1rem;
+  align-items: center;
+  flex-wrap: nowrap;       /* KEY: never wrap */
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.nav-item {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.7rem;
+  border-radius: 7px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+/* ── Logout ── */
+.logout-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  padding: 0.35rem 0.85rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: white;
+  font-size: 0.83rem;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: white;
+}
+
+/* ── Theme toggle ── */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.75rem;   /* reduced height */
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ── Profile Avatar in Navbar ── */
+.nav-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+}
+
+.nav-avatar-img,
+.nav-avatar-initials {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+
+.nav-avatar-img {
+  background: white;
+}
+
+.nav-avatar-initials {
+  background: linear-gradient(135deg, #c084fc, #93c5fd);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.5px;
+}
+
+.nav-profile-link:hover .nav-avatar-img,
+.nav-profile-link:hover .nav-avatar-initials {
+  border-color: white;
+}
+
+/* ── Sidebar trigger button ── */
+.ps-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.4rem;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ps-trigger-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.ps-trigger-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+}
+
+.ps-trigger-initials {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — scale down before collapsing
+══════════════════════════════════════════ */
+
+/* 1280px: slightly tighter */
+@media (max-width: 1280px) {
+  .nav-container { padding: 0 1.25rem; }
+  .nav-link { padding: 0.35rem 0.55rem; font-size: 0.82rem; }
+  .logout-btn { padding: 0.32rem 0.7rem; font-size: 0.8rem; }
+  .theme-toggle-btn { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+}
+
+/* 1024px: compress further */
+@media (max-width: 1024px) {
+  .nav-container { padding: 0 1rem; gap: 0.5rem; }
+  .nav-menu { gap: 0; }
+  .nav-link { padding: 0.32rem 0.45rem; font-size: 0.8rem; gap: 0.22rem; }
+  .logout-btn { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
+  .theme-toggle-btn { padding: 0.3rem 0.55rem; font-size: 0.76rem; }
+  .brand-name { font-size: 15px; }
+  .brand-tagline { display: none; }
+  .brand-logo-svg { height: 32px; width: 32px; }
+}
+
+/* 768px: collapse to hamburger-only mobile layout */
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0 1rem;
+    height: 52px;
+    overflow-x: auto;
+    /* allow horizontal scroll as last resort on very small screens */
+    scrollbar-width: none;
+  }
+  .nav-container::-webkit-scrollbar { display: none; }
+
+  /* hide all nav items except the sidebar trigger and theme toggle */
+  .nav-menu .nav-item { display: none; }
+
+  /* always show: theme toggle, sidebar trigger, and notification bell */
+  .nav-menu .nav-item:has(.theme-toggle-btn),
+  .nav-menu .nav-item:has(.ps-trigger-btn),
+  .nav-menu .nav-item:has(.notif-bell) {
+    display: flex;
+  }
+
+  /* fallback for browsers without :has() — show last three items */
+  .nav-menu .nav-item:nth-last-child(1),
+  .nav-menu .nav-item:nth-last-child(2),
+  .nav-menu .nav-item:nth-last-child(3) {
+    display: flex;
+  }
+
+  .brand-tagline { display: none; }
+  .brand-name { font-size: 15px; }
+  .brand-logo-svg { height: 30px; width: 30px; }
+}

@@ -1,0 +1,125 @@
+/* ── Resume Upload ── */
+.resume-upload-page {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.resume-upload-card {
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(123, 47, 247, 0.15);
+  padding: 2.75rem;
+  width: 100%;
+  max-width: 480px;
+  border: 1px solid rgba(123, 47, 247, 0.08);
+  position: relative;
+  overflow: hidden;
+  animation: cardIn 0.4s ease both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.resume-upload-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #7b2ff7, #2575fc);
+}
+
+.resume-upload-header { text-align: center; margin-bottom: 2rem; }
+.resume-icon { font-size: 2.75rem; display: block; margin-bottom: 0.5rem; }
+.resume-upload-header h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.3px;
+}
+.resume-upload-header p { color: #6b7280; font-size: 0.92rem; margin: 0; }
+
+/* ── Drop zone ── */
+.drop-zone {
+  border: 2px dashed #c4b5fd;
+  border-radius: 14px;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.22s, border-color 0.22s;
+  background: #faf8ff;
+  margin-bottom: 1.25rem;
+}
+.drop-zone:hover,
+.drop-zone.drag-over { background: #f5f0ff; border-color: #7b2ff7; }
+.drop-zone.has-file  { background: #f0fdf4; border-color: #22c55e; }
+
+.upload-icon { font-size: 2.4rem; display: block; margin-bottom: 0.5rem; }
+.drop-hint p { margin: 0.2rem 0; color: #374151; font-weight: 500; font-size: 0.95rem; }
+.drop-sub    { font-size: 0.82rem; color: #9ca3af !important; }
+
+.file-preview { display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+.file-icon { font-size: 1.5rem; }
+.file-name { font-weight: 600; color: #1a1a2e; word-break: break-all; font-size: 0.93rem; }
+.file-size { color: #6b7280; font-size: 0.82rem; }
+
+/* ── Constraints ── */
+.upload-constraints {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+.upload-constraints li { font-size: 0.87rem; color: #4b5563; }
+
+/* ── Status ── */
+.upload-status {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+.upload-status.success { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+.upload-status.error   { background: #fff5f5; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* ── Upload button ── */
+.upload-btn {
+  width: 100%;
+  padding: 0.88rem;
+  background: linear-gradient(45deg, #7b2ff7, #9c27b0);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.97rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
+  box-shadow: 0 4px 16px rgba(123, 47, 247, 0.28);
+}
+.upload-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  box-shadow: 0 4px 18px rgba(123, 47, 247, 0.36);
+}
+.upload-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── Spinner ── */
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

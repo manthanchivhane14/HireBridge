@@ -1,0 +1,14 @@
+{
+  "name": "job-portal-backend",
+  "version": "1.0.0",
+  "description": "Job Portal Backend with Spring Boot",
+  "scripts": {
+    "start": "mvn spring-boot:run",
+    "dev": "nodemon",
+    "build": "mvn clean package",
+    "test": "mvn test"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

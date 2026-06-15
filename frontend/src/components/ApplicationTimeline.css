@@ -1,0 +1,220 @@
+/* ═══════════════════════════════════════════════════════════
+   APPLICATION TIMELINE
+   Horizontal on desktop, scrollable on mobile.
+   State classes: --completed  --current  --pending  --frozen
+═══════════════════════════════════════════════════════════ */
+
+/* ── Wrapper ── */
+.atl {
+  margin: 1rem 0 0.25rem;
+  padding: 1rem 1.1rem 0.85rem;
+  background: #faf8ff;
+  border-radius: 14px;
+  border: 1px solid #ede9ff;
+}
+
+/* ── Rejected banner ── */
+.atl__rejected-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
+  margin-bottom: 0.9rem;
+  width: fit-content;
+}
+.atl__rejected-icon { font-size: 0.78rem; }
+
+/* ── Track: horizontal flex row ── */
+.atl__track {
+  display: flex;
+  align-items: center;
+  /* allow horizontal scroll on very small screens */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.25rem; /* room for scrollbar */
+  scrollbar-width: none;   /* Firefox */
+}
+.atl__track::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+/* ── Connector line ── */
+.atl__connector {
+  flex: 1;
+  height: 3px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  min-width: 18px;
+  transition: background 0.4s ease;
+  flex-shrink: 0;
+}
+.atl__connector--done   { background: #22c55e; }
+.atl__connector--frozen { background: #f87171; }
+
+/* ── Step wrapper ── */
+.atl__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* ── Circle ── */
+.atl__circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+/* Pending */
+.atl__circle--pending {
+  background: #e5e7eb;
+  color: #9ca3af;
+  border: 2px solid #d1d5db;
+}
+
+/* Completed */
+.atl__circle--completed {
+  background: #22c55e;
+  color: white;
+  border: 2px solid #16a34a;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.35);
+}
+
+/* Current — pulsing blue ring */
+.atl__circle--current {
+  background: #7b2ff7;
+  color: white;
+  border: 2px solid #5a0fc2;
+  box-shadow: 0 0 0 4px rgba(123, 47, 247, 0.18);
+  animation: atl-pulse 2s ease-in-out infinite;
+}
+
+/* Frozen (rejected path) */
+.atl__circle--frozen {
+  background: #f87171;
+  color: white;
+  border: 2px solid #dc2626;
+  box-shadow: 0 2px 8px rgba(248, 113, 113, 0.35);
+}
+
+@keyframes atl-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(123, 47, 247, 0.18); }
+  50%       { box-shadow: 0 0 0 7px rgba(123, 47, 247, 0.08); }
+}
+
+/* Icon inside circle */
+.atl__circle-icon {
+  font-size: 0.72rem;
+}
+
+/* Pulse dot inside current circle */
+.atl__circle-icon--pulse {
+  font-size: 0.55rem;
+  animation: atl-dot-pulse 1.4s ease-in-out infinite;
+}
+@keyframes atl-dot-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.75); }
+}
+
+/* Step number for pending */
+.atl__circle-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #9ca3af;
+}
+
+/* ── Label ── */
+.atl__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #6b7280;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.atl__step--completed .atl__label { color: #15803d; }
+.atl__step--current   .atl__label { color: #5a0fc2; font-weight: 700; }
+.atl__step--frozen    .atl__label { color: #b91c1c; }
+
+/* ── "Now" tag under current step ── */
+.atl__current-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  background: #7b2ff7;
+  color: white;
+  padding: 0.1rem 0.42rem;
+  border-radius: 10px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+
+/* On narrow cards the track scrolls horizontally — already handled
+   by overflow-x: auto on .atl__track.
+   Below 480px we also shrink the circles slightly. */
+@media (max-width: 480px) {
+  .atl {
+    padding: 0.85rem 0.85rem 0.7rem;
+  }
+
+  .atl__circle {
+    width: 26px;
+    height: 26px;
+    font-size: 0.68rem;
+  }
+
+  .atl__label {
+    font-size: 0.65rem;
+  }
+
+  .atl__connector {
+    min-width: 12px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DARK MODE
+═══════════════════════════════════════════════════════════ */
+[data-theme="dark"] .atl {
+  background: #1f1238;
+  border-color: #2e1f50;
+}
+
+[data-theme="dark"] .atl__connector {
+  background: #2e1f50;
+}
+
+[data-theme="dark"] .atl__circle--pending {
+  background: #2e1f50;
+  border-color: #3d2a6a;
+  color: #6b7280;
+}
+
+[data-theme="dark"] .atl__label {
+  color: #9ca3af;
+}
+
+[data-theme="dark"] .atl__rejected-banner {
+  background: #2d1010;
+  color: #fca5a5;
+}
